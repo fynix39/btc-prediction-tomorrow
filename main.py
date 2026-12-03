@@ -10,12 +10,22 @@ straight outflow sessions) caps the slide. Falsified if $50k breaks cleanly.
 """
 import os
 
-ENTRY = (
-    "Bitcoin closes 6 Dec at $51,500. The 13.7% quantum-panic crash to "
-    "$52,200 and $1.8B in long liquidations fade toward the $50k magnet, "
-    "while Wednesday's $190M ETF inflow \u2014 first after 10 straight "
-    "outflow sessions \u2014 caps the slide. Wrong if $50k breaks cleanly."
+# The forecast is assembled from its reasoning chain so each element is
+# visible on its own: the call, the evidence for the slide, the offset
+# that caps it, and the falsifier. Joined in order, it is the same
+# single deterministic string as before.
+CALL = "Bitcoin closes 6 Dec at $51,500."
+EVIDENCE = (
+    "The 13.7% quantum-panic crash to $52,200 and $1.8B in long "
+    "liquidations fade toward the $50k magnet,"
 )
+OFFSET = (
+    "while Wednesday's $190M ETF inflow \u2014 first after 10 straight "
+    "outflow sessions \u2014 caps the slide."
+)
+FALSIFIER = "Wrong if $50k breaks cleanly."
+
+ENTRY = " ".join([CALL, EVIDENCE, OFFSET, FALSIFIER])
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
